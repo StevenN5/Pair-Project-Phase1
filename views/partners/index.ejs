@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="container py-4 flex-grow-1">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Kelola Partner</h1>
+      <p class="text-muted mb-0">Daftar penyedia program pendidikan dan akun login Partner.</p>
+    </div>
+    <a href="/partners/add" class="btn btn-primary">+ Tambah Partner</a>
+  </div>
+
+  <% if (partners.length === 0) { %>
+    <div class="alert alert-light border text-center py-5">
+      <h5 class="fw-bold">Belum ada Partner</h5>
+      <p class="text-muted mb-0">Tambahkan Partner pertama untuk mulai menambahkan program.</p>
+    </div>
+  <% } else { %>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Nama Partner</th>
+              <th>Akun Login</th>
+              <th>Website</th>
+              <th>Jumlah Program</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% partners.forEach((partner) => { %>
+              <tr>
+                <td>
+                  <strong><%= partner.name %></strong>
+                  <div class="small text-muted"><%= partner.description || '-' %></div>
+                </td>
+                <td><%= partner.User ? partner.User.email : '-' %></td>
+                <td>
+                  <% if (partner.website) { %>
+                    <a href="<%= partner.website %>" target="_blank" rel="noopener noreferrer"><%= partner.website %></a>
+                  <% } else { %>
+                    -
+                  <% } %>
+                </td>
+                <td><%= partner.Courses ? partner.Courses.length : 0 %> program</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a href="/partners/<%= partner.id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+                    <form action="/partners/<%= partner.id %>/delete" method="POST" onsubmit="return confirmAction(event, 'Hapus Partner <%= partner.name %> beserta akun dan seluruh programnya?')">
+                      <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

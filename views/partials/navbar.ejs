@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">Edu<span class="text-primary">Coding</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/courses">Program</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/matcher">Smart Matcher</a>
+        </li>
+
+        <% if (currentUser) { %>
+          <% if (currentUser.role === 'Student') { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/enrollments">Riwayat Pendaftaran</a>
+            </li>
+          <% } %>
+
+          <% if (currentUser.role === 'Partner') { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/courses?mine=1">Program Saya</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/courses/add">+ Tambah Program</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/partner/profile">Profil Partner</a>
+            </li>
+          <% } %>
+
+          <% if (currentUser.role === 'Admin') { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/partners">Kelola Partner</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/courses/add">+ Tambah Program</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/enrollments">Semua Pendaftaran</a>
+            </li>
+          <% } %>
+        <% } %>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <% if (currentUser) { %>
+          <span class="text-light small"><%= currentUser.email %></span>
+          <span class="badge bg-primary"><%= currentUser.role %></span>
+          <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline-light btn-sm">Login</a>
+          <a href="/register" class="btn btn-primary btn-sm">Daftar</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="container py-5 flex-grow-1">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-1">
+            <% if (isSelfProfile) { %>
+              Profil Partner Saya
+            <% } else if (partner) { %>
+              Edit Partner
+            <% } else { %>
+              Tambah Partner Baru
+            <% } %>
+          </h1>
+          <p class="text-muted small mb-4">
+            <%= !partner ? 'Admin membuatkan akun login Partner sekaligus profil lembaganya.' : 'Perbarui informasi profil penyedia program.' %>
+          </p>
+
+          <form action="<%= actionUrl %>" method="POST">
+            <% if (!partner) { %>
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email Login Partner</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="partner@lembaga.com" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password Awal (min. 6 karakter)</label>
+                <input type="password" id="password" name="password" class="form-control" minlength="6" required />
+              </div>
+            <% } else if (partner.User) { %>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Email Akun</label>
+                <input type="text" class="form-control" value="<%= partner.User.email %>" disabled />
+              </div>
+            <% } %>
+
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold">Nama Partner</label>
+              <input type="text" id="name" name="name" class="form-control" value="<%= partner ? partner.name : '' %>" placeholder="Contoh: Hacktiv8" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="website" class="form-label fw-semibold">Website</label>
+              <input type="url" id="website" name="website" class="form-control" value="<%= partner ? (partner.website || '') : '' %>" placeholder="https://www.contoh.com" />
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label fw-semibold">Deskripsi</label>
+              <textarea id="description" name="description" rows="4" class="form-control" placeholder="Deskripsi singkat penyedia program..."><%= partner ? (partner.description || '') : '' %></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Simpan</button>
+              <a href="<%= isSelfProfile ? '/courses' : '/partners' %>" class="btn btn-outline-secondary">Kembali</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

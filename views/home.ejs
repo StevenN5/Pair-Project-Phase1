@@ -1,0 +1,75 @@
+<%- include('./partials/head') %>
+<%- include('./partials/navbar') %>
+
+<main class="container py-5 flex-grow-1">
+  <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow-sm">
+    <div class="col-lg-8">
+      <span class="badge bg-primary mb-3">Platform Pendidikan Digital</span>
+      <h1 class="display-5 fw-bold mb-3">Temukan Program Belajar Coding Terbaik Bersama EduCoding</h1>
+      <p class="lead text-light opacity-75 mb-4">
+        EduCoding menghubungkan kamu dengan penyedia program pendidikan terpercaya seperti Hacktiv8, Dicoding, Udemy, dan Binar Academy. Cari program sesuai minat, gunakan Smart Learning Matcher, dan daftar langsung dalam satu platform.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/courses" class="btn btn-primary btn-lg">Jelajahi Program</a>
+        <a href="/matcher" class="btn btn-outline-light btn-lg">Coba Smart Learning Matcher</a>
+        <% if (!currentUser) { %>
+          <a href="/register" class="btn btn-success btn-lg">Daftar Sekarang</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <section class="mb-5">
+    <h2 class="h4 fw-bold mb-3">Kenapa EduCoding?</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Katalog Program Terkurasi</h5>
+            <p class="card-text text-muted">Telusuri berbagai program mulai dari Full Stack JavaScript, Data Science, Frontend, hingga UI/UX dari partner terbaik.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Pilihan Online &amp; Offline</h5>
+            <p class="card-text text-muted">Sesuaikan metode belajarmu—kelas tatap muka intensif di kampus atau kelas online fleksibel dari mana saja.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Smart Learning Matcher</h5>
+            <p class="card-text text-muted">Bingung memilih kursus? Masukkan minat dan metode belajarmu untuk mendapat rekomendasi yang paling sesuai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (partners && partners.length > 0) { %>
+    <section>
+      <h2 class="h4 fw-bold mb-3">Partner Penyedia Program</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <% partners.forEach((p) => { %>
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge bg-secondary"><%= p.displayLocation %></span>
+                </div>
+                <h5 class="card-title fw-bold"><%= p.name %></h5>
+                <p class="card-text text-muted flex-grow-1"><%= p.description || 'Penyedia program pendidikan teknologi terpercaya.' %></p>
+                <a href="/courses?partnerId=<%= p.id %>" class="btn btn-outline-primary btn-sm align-self-start">Lihat Program <%= p.name %></a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<%- include('./partials/footer') %>

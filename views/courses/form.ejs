@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="container py-5 flex-grow-1">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-1"><%= course ? 'Edit Program' : 'Tambah Program Baru' %></h1>
+          <p class="text-muted small mb-4">Lengkapi informasi program pendidikan dan pilih metode belajar (Online/Offline).</p>
+
+          <form action="<%= actionUrl %>" method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold">Nama Program</label>
+              <input type="text" id="name" name="name" class="form-control" value="<%= course ? course.name : '' %>" placeholder="Contoh: Full Stack JavaScript" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="CategoryId" class="form-label fw-semibold">Metode Pembelajaran (Kategori)</label>
+              <select id="CategoryId" name="CategoryId" class="form-select" required>
+                <option value="">-- Pilih Metode --</option>
+                <% categories.forEach((cat) => { %>
+                  <option value="<%= cat.id %>" <%= course && course.CategoryId === cat.id ? 'selected' : '' %>>
+                    <%= cat.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <% if (currentUser.role === 'Admin') { %>
+              <div class="mb-3">
+                <label for="PartnerId" class="form-label fw-semibold">Partner Penyedia</label>
+                <select id="PartnerId" name="PartnerId" class="form-select" required>
+                  <option value="">-- Pilih Partner --</option>
+                  <% partners.forEach((p) => { %>
+                    <option value="<%= p.id %>" <%= course && course.PartnerId === p.id ? 'selected' : '' %>>
+                      <%= p.name %>
+                    </option>
+                  <% }) %>
+                </select>
+              </div>
+            <% } else if (myPartner) { %>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Partner Penyedia</label>
+                <input type="text" class="form-control" value="<%= myPartner.name %>" disabled />
+              </div>
+            <% } %>
+
+            <div class="mb-3">
+              <label for="description" class="form-label fw-semibold">Deskripsi Program</label>
+              <textarea id="description" name="description" rows="4" class="form-control" placeholder="Jelaskan materi dan tujuan belajar..." required><%= course ? course.description : '' %></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary"><%= course ? 'Simpan Perubahan' : 'Tambah Program' %></button>
+              <a href="/courses" class="btn btn-outline-secondary">Batal</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

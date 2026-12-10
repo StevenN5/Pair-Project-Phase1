@@ -3,84 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduCoding - Pair Project Hacktiv8 Phase 1</title>
+  <title>EduCoding - Interactive Demo (GitHub Pages)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
+  <div class="bg-warning text-dark text-center py-1 small fw-semibold">
+    Mode Demo Statis (Data Dummy GitHub Pages) &mdash; Versi database PostgreSQL &amp; Express berjalan di lokal.
+  </div>
+
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">Edu<span class="text-primary">Coding</span></a>
-      <a href="https://github.com/StevenN5/Pair-Project-Phase1" target="_blank" class="btn btn-primary btn-sm">
-        Lihat Repository GitHub
-      </a>
+      <a class="navbar-brand fw-bold" href="#" onclick="showSection('home')">Edu<span class="text-primary">Coding</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="demoNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('courses')">Program</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('matcher')">Smart Matcher</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('enrollments')">Riwayat Pendaftaran (<span id="enrollCount">0</span>)</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-primary" id="demoRoleBadge">Student (Demo)</span>
+          <a href="https://github.com/StevenN5/Pair-Project-Phase1" target="_blank" class="btn btn-outline-light btn-sm">GitHub Repo</a>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <main class="container py-5 flex-grow-1">
-    <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow-sm">
-      <div class="col-lg-8">
-        <span class="badge bg-primary mb-3">Pair Project &mdash; Hacktiv8 Phase 1</span>
-        <h1 class="display-5 fw-bold mb-3">EduCoding</h1>
-        <p class="lead text-light opacity-75 mb-4">
-          Platform penghubung pengguna yang ingin belajar pemrograman dengan penyedia program pendidikan seperti Hacktiv8, Dicoding, Udemy, dan Binar Academy.
-        </p>
-        <a href="https://github.com/StevenN5/Pair-Project-Phase1" target="_blank" class="btn btn-primary btn-lg">
-          Source Code di GitHub
-        </a>
+  <main class="container py-4 flex-grow-1">
+    <!-- SECTION: HOME -->
+    <section id="sec-home">
+      <div class="p-5 mb-4 bg-dark text-white rounded-4 shadow-sm">
+        <div class="col-lg-8">
+          <span class="badge bg-primary mb-2">Pair Project Hacktiv8 Phase 1</span>
+          <h1 class="display-5 fw-bold mb-3">Temukan Program Belajar Coding Terbaik Bersama EduCoding</h1>
+          <p class="lead text-light opacity-75 mb-4">
+            Menghubungkan pelajar dengan penyedia kursus teknologi terpercaya: Hacktiv8, Dicoding, Udemy, dan Binar Academy.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary btn-lg" onclick="showSection('courses')">Jelajahi Program</button>
+            <button class="btn btn-outline-light btn-lg" onclick="showSection('matcher')">Coba Smart Matcher</button>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <section class="mb-5">
-      <h2 class="h4 fw-bold mb-3">Fitur Utama</h2>
-      <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div class="col">
-          <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-              <h5 class="card-title fw-bold">Katalog &amp; Pencarian Program</h5>
-              <p class="card-text text-muted">Menjelajahi program dari berbagai partner dengan filter metode Online/Offline dan pencarian berbasis Sequelize.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-              <h5 class="card-title fw-bold">Multi-Role Access</h5>
-              <p class="card-text text-muted">Mendukung 3 role (Admin, Partner, Student) dengan autentikasi express-session, bcryptjs, dan notifikasi SweetAlert2.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-              <h5 class="card-title fw-bold">Smart Learning Matcher</h5>
-              <p class="card-text text-muted">Membantu student menemukan rekomendasi program sesuai minat topik dan metode pembelajaran.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h2 class="h4 fw-bold mb-3">Partner Penyedia Program</h2>
+      <div class="row row-cols-1 row-cols-md-4 g-3" id="partnerGrid"></div>
     </section>
 
-    <section>
-      <div class="card shadow-sm border-0">
-        <div class="card-body p-4">
-          <h2 class="h5 fw-bold mb-3">Teknologi &amp; Cara Menjalankan Lokal</h2>
-          <p class="text-muted mb-2">
-            <strong>Stack:</strong> Node.js, Express.js, PostgreSQL, Sequelize, EJS, Bootstrap 5, bcryptjs, express-session, SweetAlert2.
-          </p>
-          <pre class="bg-dark text-light p-3 rounded mb-0 small">git clone https://github.com/StevenN5/Pair-Project-Phase1.git
-cd Pair-Project-Phase1
-npm install
-npx sequelize-cli db:create
-npx sequelize-cli db:migrate
-npx sequelize-cli db:seed:all
-npm run dev</pre>
+    <!-- SECTION: COURSES -->
+    <section id="sec-courses" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Katalog Program Belajar</h1>
+          <p class="text-muted mb-0">Cari program berdasarkan kata kunci, metode belajar, atau partner.</p>
+        </div>
+        <button class="btn btn-outline-primary" onclick="showSection('matcher')">Smart Learning Matcher</button>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label class="form-label fw-semibold">Cari Program</label>
+              <input type="text" id="searchInput" class="form-control" placeholder="Contoh: JavaScript, Data Science, UI/UX..." oninput="renderCourses()" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Metode</label>
+              <select id="categoryFilter" class="form-select" onchange="renderCourses()">
+                <option value="">Semua Metode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label fw-semibold">Partner</label>
+              <select id="partnerFilter" class="form-select" onchange="renderCourses()">
+                <option value="">Semua Partner</option>
+                <option value="Hacktiv8">Hacktiv8</option>
+                <option value="Dicoding">Dicoding</option>
+                <option value="Udemy">Udemy</option>
+                <option value="Binar Academy">Binar Academy</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-outline-secondary w-100" onclick="resetFilter()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4" id="courseGrid"></div>
+    </section>
+
+    <!-- SECTION: MATCHER -->
+    <section id="sec-matcher" class="d-none">
+      <h1 class="h3 fw-bold mb-1">Smart Learning Matcher</h1>
+      <p class="text-muted mb-4">Masukkan minat belajar dan metode yang kamu inginkan.</p>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Program / Topik yang Diminati</label>
+              <input type="text" id="matcherInterest" class="form-control" placeholder="Contoh: JavaScript, Python, Frontend, UI/UX..." />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Metode Pembelajaran</label>
+              <select id="matcherCategory" class="form-select">
+                <option value="">Bebas (Online / Offline)</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-primary w-100" onclick="runMatcher()">Cari Rekomendasi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="matcherResults" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    </section>
+
+    <!-- SECTION: ENROLLMENTS -->
+    <section id="sec-enrollments" class="d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Riwayat Pendaftaran (Demo)</h1>
+          <p class="text-muted mb-0">Data tersimpan sementara di browser Anda.</p>
+        </div>
+        <button class="btn btn-outline-danger btn-sm" onclick="clearEnrollments()">Reset Riwayat</button>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Program</th>
+                <th>Partner</th>
+                <th>Metode</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="enrollmentTable"></tbody>
+          </table>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-white border-top py-3 text-center text-muted small">
-    <div class="container">EduCoding &copy; 2026 &mdash; Pair Project Hacktiv8 Phase 1</div>
+  <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+    <div class="container">EduCoding &copy; 2026 &mdash; Pair Project Hacktiv8 Phase 1 (Demo Statis)</div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const partners = [
+      { name: 'Hacktiv8', location: 'Jakarta & Online', desc: 'Coding bootcamp intensif untuk Full Stack Developer, Data Scientist, dan AI Engineer.' },
+      { name: 'Dicoding', location: 'Bandung & Online', desc: 'Platform belajar pemrograman terakreditasi global dengan kurikulum standar industri.' },
+      { name: 'Udemy', location: 'Global Online', desc: 'Marketplace kursus online global dengan ribuan materi pemrograman dan UI/UX.' },
+      { name: 'Binar Academy', location: 'Jakarta & Online', desc: 'Akademi teknologi untuk mencetak talenta digital Web, UI/UX, QA, dan Product.' }
+    ];
+
+    const courses = [
+      { id: 1, name: 'Full Stack JavaScript Immersive', partner: 'Hacktiv8', category: 'Offline', desc: 'Bootcamp intensif tatap muka menguasai JavaScript, Node.js, Express, PostgreSQL, dan React.' },
+      { id: 2, name: 'Data Science & Machine Learning Bootcamp', partner: 'Hacktiv8', category: 'Offline', desc: 'Program intensif Python, SQL, analisis data, dan Machine Learning tatap muka.' },
+      { id: 3, name: 'Frontend React & Next.js Intensive', partner: 'Hacktiv8', category: 'Online', desc: 'Pengembangan antarmuka web modern menggunakan React, Next.js, dan state management.' },
+      { id: 4, name: 'Frontend Web Developer Expert', partner: 'Dicoding', category: 'Online', desc: 'Kelas online terstruktur mempelajari HTML, CSS, JavaScript modern, dan PWA.' },
+      { id: 5, name: 'Belajar Membuat Aplikasi Back-End untuk Pemula', partner: 'Dicoding', category: 'Online', desc: 'Membangun RESTful API menggunakan Node.js dan Express.js dari dasar.' },
+      { id: 6, name: 'UI/UX Design Bootcamp & Figma Mastery', partner: 'Udemy', category: 'Online', desc: 'Pelajari riset pengguna, wireframing, prototyping di Figma, dan design system.' },
+      { id: 7, name: 'The Complete SQL & PostgreSQL Bootcamp', partner: 'Udemy', category: 'Online', desc: 'Panduan lengkap merancang database relasional, query kompleks, dan optimasi PostgreSQL.' },
+      { id: 8, name: 'Full Stack Web Development Bootcamp', partner: 'Binar Academy', category: 'Online', desc: 'Membangun aplikasi web end-to-end dengan JavaScript, Node.js, PostgreSQL, dan React.' },
+      { id: 9, name: 'UI/UX Research & Design Thinking', partner: 'Binar Academy', category: 'Offline', desc: 'Riset pengguna, usability testing, wireframe, dan prototype interaktif secara tatap muka.' }
+    ];
+
+    let enrollments = JSON.parse(localStorage.getItem('educoding_demo_enrollments') || '[]');
+
+    function showSection(name) {
+      ['home', 'courses', 'matcher', 'enrollments'].forEach((s) => {
+        document.getElementById('sec-' + s).classList.toggle('d-none', s !== name);
+      });
+      if (name === 'courses') renderCourses();
+      if (name === 'enrollments') renderEnrollments();
+    }
+
+    function renderPartners() {
+      document.getElementById('partnerGrid').innerHTML = partners.map((p) => `
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-secondary align-self-start mb-2">${p.location}</span>
+              <h5 class="fw-bold">${p.name}</h5>
+              <p class="small text-muted flex-grow-1">${p.desc}</p>
+              <button class="btn btn-outline-primary btn-sm align-self-start" onclick="filterByPartner('${p.name}')">Lihat Program</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterByPartner(name) {
+      document.getElementById('partnerFilter').value = name;
+      showSection('courses');
+    }
+
+    function resetFilter() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('partnerFilter').value = '';
+      renderCourses();
+    }
+
+    function courseCardHTML(c) {
+      const enrolled = enrollments.some((e) => e.id === c.id);
+      const badgeClass = c.category === 'Online' ? 'bg-primary' : 'bg-warning text-dark';
+      return `
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex gap-1 mb-2">
+                <span class="badge ${badgeClass}">${c.category}</span>
+                <span class="badge bg-secondary">${c.partner}</span>
+              </div>
+              <h5 class="fw-bold">${c.name}</h5>
+              <p class="small text-muted flex-grow-1">${c.desc}</p>
+            </div>
+            <div class="card-footer bg-white">
+              ${enrolled
+                ? '<button class="btn btn-secondary btn-sm" disabled>Sudah Terdaftar</button>'
+                : `<button class="btn btn-success btn-sm" onclick="enrollCourse(${c.id})">Daftar Program</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCourses() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const part = document.getElementById('partnerFilter').value;
+
+      const filtered = courses.filter((c) => {
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        const matchCat = !cat || c.category === cat;
+        const matchPart = !part || c.partner === part;
+        return matchQ && matchCat && matchPart;
+      });
+
+      document.getElementById('courseGrid').innerHTML = filtered.length
+        ? filtered.map(courseCardHTML).join('')
+        : '<div class="col-12"><div class="alert alert-light border text-center">Program tidak ditemukan.</div></div>';
+    }
+
+    function runMatcher() {
+      const q = document.getElementById('matcherInterest').value.trim().toLowerCase();
+      const cat = document.getElementById('matcherCategory').value;
+
+      if (!q && !cat) {
+        return Swal.fire({ icon: 'info', title: 'Isi Kriteria', text: 'Masukkan topik minat atau pilih metode belajar.' });
+      }
+
+      const matched = courses.filter((c) => {
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        const matchCat = !cat || c.category === cat;
+        return matchQ && matchCat;
+      });
+
+      document.getElementById('matcherResults').innerHTML = matched.length
+        ? matched.map(courseCardHTML).join('')
+        : '<div class="col-12"><div class="alert alert-light border text-center">Belum ada program yang cocok dengan kriteria tersebut.</div></div>';
+    }
+
+    function enrollCourse(id) {
+      const course = courses.find((c) => c.id === id);
+      if (!course) return;
+      Swal.fire({
+        title: 'Konfirmasi',
+        text: `Daftar ke program "${course.name}"?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Daftar',
+        cancelButtonText: 'Batal'
+      }).then((res) => {
+        if (res.isConfirmed) {
+          enrollments.push({ ...course, status: 'Enrolled' });
+          localStorage.setItem('educoding_demo_enrollments', JSON.stringify(enrollments));
+          updateCount();
+          renderCourses();
+          Swal.fire({ icon: 'success', title: 'Berhasil', text: `Berhasil mendaftar ke "${course.name}"!` });
+        }
+      });
+    }
+
+    function renderEnrollments() {
+      const tbody = document.getElementById('enrollmentTable');
+      tbody.innerHTML = enrollments.length
+        ? enrollments.map((e) => `
+            <tr>
+              <td><strong>${e.name}</strong></td>
+              <td>${e.partner}</td>
+              <td><span class="badge ${e.category === 'Online' ? 'bg-primary' : 'bg-warning text-dark'}">${e.category}</span></td>
+              <td><strong>${e.status}</strong></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" class="text-center text-muted py-4">Belum ada pendaftaran.</td></tr>';
+    }
+
+    function clearEnrollments() {
+      enrollments = [];
+      localStorage.removeItem('educoding_demo_enrollments');
+      updateCount();
+      renderEnrollments();
+    }
+
+    function updateCount() {
+      document.getElementById('enrollCount').textContent = enrollments.length;
+    }
+
+    renderPartners();
+    updateCount();
+  </script>
 </body>
 </html>

@@ -1,23 +1,12 @@
-const LEVEL_KEYWORDS = {
-  Beginner: ['beginner', 'dasar', 'pemula', 'fundamental', 'ramah pemula', 'dari dasar'],
-  Intermediate: ['intermediate', 'menengah', 'full stack', 'immersive', 'bootcamp', 'siap kerja'],
-  Advanced: ['advanced', 'lanjutan', 'expert', 'architecture', 'microservices', 'scaling']
-};
-
-/**
- * Pure JavaScript scoring engine for Smart Learning Matcher (no external AI API).
- * @param {Array} courses - Array of Course instances with Partner & Category included
- * @param {Object} criteria - { interest, categoryId, level }
- * @returns {Array} Ranked courses with matchScore (0-100) and matchReasons
- */
-function matchCourses(courses, { interest = '', categoryId = '', level = '' }) {
+function matchCourses(courses, { interest = '', categoryId = '' }) {
   const cleanInterest = interest.trim().toLowerCase();
   const tokens = cleanInterest
     .split(/[\s,;/]+/)
     .filter((t) => t.length >= 2);
 
   const results = courses.map((course) => {
-    let score = 0;
+    let rawScore = 0;
+    let maxScore = 0;
     const reasons = [];
 
     const courseName = (course.name || '').toLowerCase();
@@ -25,59 +14,69 @@ function matchCourses(courses, { interest = '', categoryId = '', level = '' }) {
     const partnerName = (course.Partner ? course.Partner.name : '').toLowerCase();
     const categoryName = course.Category ? course.Category.name : '';
 
-    // 1. Program / Minat Belajar (maksimal 50 poin)
     if (tokens.length > 0) {
-      let matchedTokens = 0;
+      maxScore += 70;
+      let keywordScore = 0;
+      let matchedCount = 0;
+
       tokens.forEach((token) => {
-        if (courseName.includes(token)) {
-          score += 25;
-          matchedTokens++;
+        const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const wordRegex = new RegExp(`\\b${escaped}\\b`, 'i');
+
+        if (wordRegex.test(courseName)) {
+          keywordScore += 50;
+          matchedCount++;
+        } else if (courseName.includes(token)) {
+          keywordScore += 35;
+          matchedCount++;
+        }
+
+        if (wordRegex.test(courseDesc) || wordRegex.test(partnerName)) {
+          keywordScore += 20;
+          matchedCount++;
         } else if (courseDesc.includes(token) || partnerName.includes(token)) {
-          score += 15;
-          matchedTokens++;
+          keywordScore += 12;
+          matchedCount++;
         }
       });
-      if (score > 50) score = 50;
-      if (matchedTokens > 0) {
+
+      if (courseName.includes(cleanInterest)) {
+        keywordScore += 15;
+      }
+
+      const cappedKeywordScore = Math.min(70, keywordScore);
+      rawScore += cappedKeywordScore;
+
+      if (matchedCount > 0) {
         reasons.push('Sesuai minat program');
       }
-    } else {
-      // Jika tidak mengisi minat, beri skor dasar netral
-      score += 20;
     }
 
-    // 2. Metode Pembelajaran Online / Offline (30 poin)
-    if (categoryId && String(course.CategoryId) === String(categoryId)) {
-      score += 30;
-      reasons.push(`Metode ${categoryName} cocok`);
-    } else if (!categoryId) {
-      score += 15;
-    }
-
-    // 3. Tingkat Kemampuan Beginner / Intermediate / Advanced (20 poin)
-    if (level && LEVEL_KEYWORDS[level]) {
-      const keywords = LEVEL_KEYWORDS[level];
-      const textToCheck = `${courseName} ${courseDesc}`;
-      const isLevelMatch = keywords.some((kw) => textToCheck.includes(kw));
-      if (isLevelMatch) {
-        score += 20;
-        reasons.push(`Cocok untuk level ${level}`);
+    if (categoryId) {
+      maxScore += 30;
+      if (String(course.CategoryId) === String(categoryId)) {
+        rawScore += 30;
+        reasons.push(`Metode ${categoryName} cocok`);
       }
-    } else if (!level) {
-      score += 10;
     }
 
-    const finalScore = Math.min(100, score);
+    if (tokens.length > 0 && rawScore === 0) {
+      return { course, matchScore: 0, matchReasons: [] };
+    }
+
+    const matchScore = maxScore > 0
+      ? Math.min(100, Math.round((rawScore / maxScore) * 100))
+      : 0;
 
     return {
       course,
-      matchScore: finalScore,
+      matchScore,
       matchReasons: reasons
     };
   });
 
   return results
-    .filter((item) => item.matchScore > 20)
+    .filter((item) => item.matchScore > 0)
     .sort((a, b) => b.matchScore - a.matchScore);
 }
 

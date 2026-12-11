@@ -54,7 +54,12 @@ class EnrollmentController {
         status: 'Enrolled'
       });
 
-      res.redirect('/enrollments?success=' + encodeURIComponent(`Berhasil mendaftar ke program "${course.name}"!`));
+      res.redirect(
+        '/enrollments?success=' +
+        encodeURIComponent(
+          `Berhasil mendaftar ke program "${course.name}"! Silakan tunggu konfirmasi dari pihak EduCoding serta informasi lebih lanjut dari pihak penyedia program.`
+        )
+      );
     } catch (error) {
       res.send(error);
     }

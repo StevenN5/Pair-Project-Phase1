@@ -1,78 +1,100 @@
 <%- include('../partials/head') %>
-<%- include('../partials/navbar') %>
+  <%- include('../partials/navbar') %>
 
-<main class="container py-4 flex-grow-1">
-  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-    <div>
-      <h1 class="h3 fw-bold mb-1"><%= isAdmin ? 'Semua Data Pendaftaran' : 'Riwayat Pendaftaran Saya' %></h1>
-      <p class="text-muted mb-0">Pantau status pendaftaran program belajar Anda.</p>
-    </div>
-    <a href="/courses" class="btn btn-primary">Jelajahi Program</a>
-  </div>
-
-  <% if (enrollments.length === 0) { %>
-    <div class="alert alert-light border text-center py-5">
-      <h5 class="fw-bold">Belum ada pendaftaran</h5>
-      <p class="text-muted mb-0">Temukan program yang sesuai minat Anda di katalog atau Smart Learning Matcher.</p>
-    </div>
-  <% } else { %>
-    <div class="card shadow-sm">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-light">
-            <tr>
-              <% if (isAdmin) { %>
-                <th>Student</th>
-              <% } %>
-              <th>Program</th>
-              <th>Partner</th>
-              <th>Metode</th>
-              <th>Status</th>
-              <th>Tanggal Daftar</th>
-              <% if (isAdmin) { %>
-                <th>Ubah Status</th>
-              <% } %>
-            </tr>
-          </thead>
-          <tbody>
-            <% enrollments.forEach((item) => { %>
-              <tr>
-                <% if (isAdmin) { %>
-                  <td><%= item.User ? item.User.email : '-' %></td>
-                <% } %>
-                <td><strong><%= item.Course ? item.Course.name : '-' %></strong></td>
-                <td><%= item.Course && item.Course.Partner ? item.Course.Partner.name : '-' %></td>
-                <td>
-                  <% if (item.Course && item.Course.Category) { %>
-                    <span class="badge <%= item.Course.Category.name === 'Online' ? 'bg-primary' : 'bg-warning text-dark' %>">
-                      <%= item.Course.Category.name %>
-                    </span>
-                  <% } else { %>
-                    -
-                  <% } %>
-                </td>
-                <td><strong><%= item.status %></strong></td>
-                <td><%= new Date(item.createdAt).toLocaleDateString('id-ID') %></td>
-                <% if (isAdmin) { %>
-                  <td>
-                    <form action="/enrollments/<%= item.id %>/status" method="POST" class="d-flex gap-2 align-items-center">
-                      <select name="status" class="form-select form-select-sm w-auto">
-                        <option value="Enrolled" <%= item.status === 'Enrolled' ? 'selected' : '' %>>Enrolled</option>
-                        <option value="In Progress" <%= item.status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
-                        <option value="Completed" <%= item.status === 'Completed' ? 'selected' : '' %>>Completed</option>
-                        <option value="Cancelled" <%= item.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
-                      </select>
-                      <button type="submit" class="btn btn-outline-secondary btn-sm">Update</button>
-                    </form>
-                  </td>
-                <% } %>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
+    <main class="container py-4 flex-grow-1">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">
+            <%= isAdmin ? 'Semua Data Pendaftaran' : 'Riwayat Pendaftaran Saya' %>
+          </h1>
+          <p class="text-muted mb-0">Pantau status pendaftaran program belajar Anda.</p>
+          <% if (!isAdmin) { %>
+            <small class="text-primary">Status <strong>Enrolled</strong> berarti pendaftaranmu sudah tercatat—silakan
+              tunggu konfirmasi dari tim EduCoding / Partner.</small>
+            <% } %>
+        </div>
+        <a href="/courses" class="btn btn-primary">Jelajahi Program</a>
       </div>
-    </div>
-  <% } %>
-</main>
 
-<%- include('../partials/footer') %>
+      <% if (enrollments.length===0) { %>
+        <div class="alert alert-light border text-center py-5">
+          <h5 class="fw-bold">Belum ada pendaftaran</h5>
+          <p class="text-muted mb-0">Temukan program yang sesuai minat Anda di katalog atau Smart Learning Matcher.</p>
+        </div>
+        <% } else { %>
+          <div class="card shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <% if (isAdmin) { %>
+                      <th>Student</th>
+                      <% } %>
+                        <th>Program</th>
+                        <th>Partner</th>
+                        <th>Metode</th>
+                        <th>Status</th>
+                        <th>Tanggal Daftar</th>
+                        <% if (isAdmin) { %>
+                          <th>Ubah Status</th>
+                          <% } %>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% enrollments.forEach((item)=> { %>
+                    <tr>
+                      <% if (isAdmin) { %>
+                        <td>
+                          <%= item.User ? item.User.email : '-' %>
+                        </td>
+                        <% } %>
+                          <td><strong>
+                              <%= item.Course ? item.Course.name : '-' %>
+                            </strong></td>
+                          <td>
+                            <%= item.Course && item.Course.Partner ? item.Course.Partner.name : '-' %>
+                          </td>
+                          <td>
+                            <% if (item.Course && item.Course.Category) { %>
+                              <span
+                                class="badge <%= item.Course.Category.name === 'Online' ? 'bg-primary' : 'bg-warning text-dark' %>">
+                                <%= item.Course.Category.name %>
+                              </span>
+                              <% } else { %>
+                                -
+                                <% } %>
+                          </td>
+                          <td><strong>
+                              <%= item.status %>
+                            </strong></td>
+                          <td>
+                            <%= new Date(item.createdAt).toLocaleDateString('id-ID') %>
+                          </td>
+                          <% if (isAdmin) { %>
+                            <td>
+                              <form action="/enrollments/<%= item.id %>/status" method="POST"
+                                class="d-flex gap-2 align-items-center">
+                                <select name="status" class="form-select form-select-sm w-auto">
+                                  <option value="Enrolled" <%=item.status==='Enrolled' ? 'selected' : '' %>>Enrolled
+                                  </option>
+                                  <option value="In Progress" <%=item.status==='In Progress' ? 'selected' : '' %>>In
+                                    Progress</option>
+                                  <option value="Completed" <%=item.status==='Completed' ? 'selected' : '' %>>Completed
+                                  </option>
+                                  <option value="Cancelled" <%=item.status==='Cancelled' ? 'selected' : '' %>>Cancelled
+                                  </option>
+                                </select>
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">Update</button>
+                              </form>
+                            </td>
+                            <% } %>
+                    </tr>
+                    <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
